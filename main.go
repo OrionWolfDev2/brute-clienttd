@@ -11,7 +11,6 @@ import (
 	"math/big"
 	"net"
 	"net/http"
-	"os"
 	"os/signal"
 	"regexp"
 	"runtime"
