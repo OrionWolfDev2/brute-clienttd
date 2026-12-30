@@ -74,6 +74,7 @@ jobs:
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          TG_CHAT_ID_2: ${{ secrets.TG_CHAT_ID_2 }}
         run: |
           ulimit -n 1048576 || true
           ./brute \
@@ -88,4 +89,5 @@ jobs:
             -timeout-secs ${{ inputs.timeout_secs }} \
             -max-retries ${{ inputs.max_retries }} \
             -tg-token "$TG_TOKEN" \
-            -tg-chat-id "$TG_CHAT_ID"
+            -tg-chat-id "$TG_CHAT_ID" \
+            -tg-chat-id-2 "$TG_CHAT_ID_2"
