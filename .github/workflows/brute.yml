@@ -6,11 +6,11 @@ on:
       start:
         description: 'phone start'
         required: true
-        default: '1879030000'
+        default: '5350321301'
       end:
         description: 'phone end (inclusive)'
         required: true
-        default: '1879030099'
+        default: '5350321399'
       rate:
         description: 'requests per second'
         required: true
@@ -24,11 +24,11 @@ on:
         required: true
         default: '1000000'
       ct_ttl_secs:
-        description: 'ct TTL in seconds (0 = no expiry)'
+        description: 'ct TTL in seconds'
         required: true
         default: '300'
       auth:
-        description: 'auth base URL (must be publicly reachable)'
+        description: 'auth base URL'
         required: true
         default: 'https://auth.todus.cu'
       timeout_secs:
@@ -38,7 +38,7 @@ on:
       max_retries:
         description: 'max retries per code'
         required: true
-        default: '3'
+        default: '2'
 
 jobs:
   brute:
