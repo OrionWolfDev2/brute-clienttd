@@ -1,0 +1,4 @@
+brute
+*.ndjson
+estado.json
+*.log
